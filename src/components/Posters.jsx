@@ -6,14 +6,24 @@ export default function Posters() {
   const [selected, setSelected] = useState(null);
   const [showGrid, setShowGrid] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
 
   const count = posters.length;
   const activeIndex = ((Math.round(rotation) % count) + count) % count;
   const activePoster = posters[activeIndex];
   const accent = activePoster?.accent || '#b8f23b';
 
-  const dragRef = useRef({ active: false, startX: 0, startRot: 0 });
+  const dragRef = useRef({ active: false, startX: 0, startRot: 0, moved: false });
   const targetRotRef = useRef(0);
+
+  // Track viewport width for mobile vs desktop geometry
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Smooth continuous spring loop + gentle idle orbit
   useEffect(() => {
@@ -26,12 +36,12 @@ export default function Posters() {
 
       if (!selected && !showGrid) {
         if (!dragRef.current.active && !isHovered) {
-          // Gentle continuous vortex spin
           targetRotRef.current += dt * 0.14;
         }
         setRotation((prev) => {
           const diff = targetRotRef.current - prev;
-          return Math.abs(diff) < 0.0005 ? targetRotRef.current : prev + diff * 0.1;
+          const speed = dragRef.current.active ? 0.22 : 0.1;
+          return Math.abs(diff) < 0.0005 ? targetRotRef.current : prev + diff * speed;
         });
       }
       raf = requestAnimationFrame(tick);
@@ -59,15 +69,27 @@ export default function Posters() {
   };
 
   const onPointerDown = (e) => {
-    dragRef.current = { active: true, startX: e.clientX, startRot: targetRotRef.current };
+    if (selected || showGrid) return;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startRot: targetRotRef.current,
+      moved: false,
+    };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
+
   const onPointerMove = (e) => {
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.startX;
-    targetRotRef.current = dragRef.current.startRot - dx * 0.006;
+    if (Math.abs(dx) > 6) dragRef.current.moved = true;
+    const sensitivity = isMobile ? 0.011 : 0.006;
+    targetRotRef.current = dragRef.current.startRot - dx * sensitivity;
   };
-  const onPointerUp = () => {
+
+  const onPointerUp = (e) => {
     dragRef.current.active = false;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
   };
 
   return (
@@ -75,10 +97,6 @@ export default function Posters() {
       id="posters"
       className="vortex-section"
       onWheel={handleWheel}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerLeave={onPointerUp}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{ '--vortex-accent': accent }}
@@ -126,30 +144,49 @@ export default function Posters() {
           ))}
         </div>
       ) : (
-        <div className="vortex-stage">
+        <div
+          className="vortex-stage"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
           {posters.map((poster, i) => {
-            // Wrapped offset in [-count/2, count/2]
             let offset = i - rotation;
             offset = ((offset % count) + count * 1.5) % count - count / 2;
 
             const absOff = Math.abs(offset);
-            if (absOff > 5.2) return null;
-
-            // Spiral / helix geometry matching the Heyday reference video:
-            // offset === 0 sits hero-sized on the LEFT,
-            // positive/negative offsets spiral outward around the glowing center and shrink deep into Z.
-            const angle = offset * 0.92 - Math.PI * 0.85;
-            const radiusX = 330 - Math.min(absOff, 4) * 34;
-            const radiusY = 175 - Math.min(absOff, 4) * 16;
+            const maxVisible = isMobile ? 3.5 : 5.2;
+            if (absOff > maxVisible) return null;
 
             const isHero = absOff < 0.45;
-            const x = isHero ? -290 + offset * 220 : Math.cos(angle) * radiusX;
-            const y = isHero ? -15 + offset * 40 : Math.sin(angle) * radiusY;
-            const z = isHero ? 140 : -absOff * 160;
-            const scale = isHero ? 1.08 : Math.max(0.28, 0.78 - absOff * 0.12);
-            const rotY = isHero ? 14 - offset * 20 : -Math.cos(angle) * 28;
-            const rotZ = isHero ? -2 : Math.sin(angle) * 6;
-            const opacity = Math.max(0, 1 - Math.max(0, absOff - 1.5) * 0.28);
+
+            let x, y, z, scale, rotY, rotZ;
+            if (isMobile) {
+              // Compact centered spiral for phone screens
+              const angle = offset * 0.85 - Math.PI * 0.5;
+              const radiusX = 135 - Math.min(absOff, 3) * 18;
+              const radiusY = 65 - Math.min(absOff, 3) * 8;
+              x = isHero ? offset * 140 : Math.cos(angle) * radiusX;
+              y = isHero ? 0 : Math.sin(angle) * radiusY - 10;
+              z = isHero ? 90 : -absOff * 130;
+              scale = isHero ? 1.0 : Math.max(0.42, 0.78 - absOff * 0.14);
+              rotY = isHero ? -offset * 14 : -Math.cos(angle) * 22;
+              rotZ = isHero ? 0 : Math.sin(angle) * 4;
+            } else {
+              // Original desktop spiral
+              const angle = offset * 0.92 - Math.PI * 0.85;
+              const radiusX = 330 - Math.min(absOff, 4) * 34;
+              const radiusY = 175 - Math.min(absOff, 4) * 16;
+              x = isHero ? -290 + offset * 220 : Math.cos(angle) * radiusX;
+              y = isHero ? -15 + offset * 40 : Math.sin(angle) * radiusY;
+              z = isHero ? 140 : -absOff * 160;
+              scale = isHero ? 1.08 : Math.max(0.28, 0.78 - absOff * 0.12);
+              rotY = isHero ? 14 - offset * 20 : -Math.cos(angle) * 28;
+              rotZ = isHero ? -2 : Math.sin(angle) * 6;
+            }
+
+            const opacity = Math.max(0, 1 - Math.max(0, absOff - 1.2) * (isMobile ? 0.36 : 0.28));
 
             return (
               <button
@@ -157,6 +194,7 @@ export default function Posters() {
                 className={`vortex-card ${isHero ? 'is-hero' : ''}`}
                 onClick={(e) => {
                   e.stopPropagation();
+                  if (dragRef.current.moved) return;
                   if (isHero) {
                     setSelected(poster);
                   } else {
@@ -180,7 +218,7 @@ export default function Posters() {
         </div>
       )}
 
-      {/* Bottom HUD matching reference video */}
+      {/* Bottom HUD */}
       <div className="vortex-hud-bottom">
         <div className="vortex-caption">
           <div className="vortex-counter">
@@ -193,7 +231,9 @@ export default function Posters() {
           <p className="vortex-meta">
             {activePoster?.style} · {activePoster?.year}
           </p>
-          <span className="vortex-hint">Scroll or drag to spin · Click front card to open</span>
+          <span className="vortex-hint">
+            {isMobile ? 'Swipe to spin · Tap front card to open' : 'Scroll or drag to spin · Click front card to open'}
+          </span>
         </div>
 
         {/* Tick-bar scrubber */}
@@ -216,7 +256,7 @@ export default function Posters() {
         </div>
       </div>
 
-      {/* Split Case-Study Modal (like reference video) */}
+      {/* Split Case-Study Modal */}
       {selected && (
         <div className="vortex-modal-backdrop" onClick={() => setSelected(null)}>
           <div

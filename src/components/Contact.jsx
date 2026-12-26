@@ -28,8 +28,13 @@ export default function Contact() {
       <div className="links">
         <a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
         <a href={me.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href={`https://www.instagram.com/${me.instagram}/`} target="_blank" rel="noreferrer">Instagram @{me.instagram} ↗</a>
-        {me.phone && <a href={`tel:${me.phone.replace(/\s/g, '')}`}>{me.phone}</a>}
+        <a href="https://www.instagram.com/sshifaah" target="_blank" rel="noreferrer">
+  Instagram ↗
+</a>
+<a href="tel:+918281240137">
+  Contact No
+</a>
+
       </div>
     </footer>
   )

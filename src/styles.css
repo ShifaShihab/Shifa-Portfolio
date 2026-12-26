@@ -711,5 +711,38 @@ footer .pill{border-color:#141412}
   transform: translateY(-1px) scale(1.04);
   box-shadow: 0 0 18px rgba(184, 242, 59, 0.35);
 }
+/* ========== VORTEX MOBILE TOUCH FIX ========== */
+.vortex-stage {
+  touch-action: pan-y; /* Allows vertical page scroll, lets JS own horizontal swipe */
+  cursor: grab;
+}
+.vortex-stage:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 720px) {
+  .vortex-section {
+    min-height: auto;
+    padding: 2rem 1.1rem 2.25rem;
+  }
+  .vortex-stage {
+    height: 360px;
+    perspective: 750px;
+    margin: 0.75rem 0;
+  }
+  .vortex-card {
+    width: 170px;
+  }
+  .vortex-core-glow {
+    left: 50%;
+    width: 160px;
+    height: 160px;
+  }
+  .vortex-scrubber {
+    gap: 4px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.badge svg,.blob{animation:none}.blob{display:none}.card,.spiral button{transition:none}}
