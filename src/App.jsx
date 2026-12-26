@@ -37,7 +37,8 @@ export default function App() {
         </div>
         <div className="hero-right">
           <div className="portrait">
-            <Img src={me.portrait} alt="Your portrait" />
+            <img src="/profile.png" alt="Shifa Shihab" />
+
             <div className="badge" role="img" aria-label={`Graduating in ${me.gradYear}`}>
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 <defs><path id="ring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" /></defs>
