@@ -21,7 +21,7 @@ export default function App() {
   return (
     <>
       <nav>
-        <div><div className="display logo">SHIFA®</div><div className="sub">CS Student · {me.location}</div></div>
+        <div><div className="display logo">SHIFA SHIHAB</div><div className="sub">CS Student · {me.location}</div></div>
         <div className="menu"><a href="#projects">PROJECTS</a><a href="#stack">STACK</a><a href="#posters">POSTERS</a></div>
         <div className="chips">
           <button className="pill" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? 'LIGHT' : 'DARK'}</button>

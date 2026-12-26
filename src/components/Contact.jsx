@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import me from '../data/profile.json'
 
-const words = ['HELLO!', 'NICE ✳', 'HIRE ME?', 'WOW', 'SHIFA®']
+const words = ['HELLO!', 'NICE ✳', 'HIRE ME?', 'WOW', 'SHIFA®' , 'HEY', 'HI', 'SUP', 'YO', 'HEY!', 'HI!', 'SUP!', 'YO!', 'HEY?', 'HI?', 'SUP?', 'YO?', 'HELLO?', 'NICE ✳', 'HIRE ME?']
 const colors = [['#141412', '#b8f23b'], ['#ffd22b', '#141412'], ['#f6f2eb', '#141412']]
 const any = (a) => a[Math.floor(Math.random() * a.length)]
 
