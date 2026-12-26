@@ -1,0 +1,98 @@
+[
+  {
+    "name": "SpendLens",
+    "year": "2026",
+    "tag": "Mobile & AI · Full-Stack",
+    "color": "#b8f23b",
+    "description": "Offline-first Flutter expense tracker and AI receipt scanner with proportional GST bill splitting, Google Contacts, WhatsApp sharing, and monthly budget alerts.",
+    "features": [
+      "AI receipt extraction (Gemini 3.5 Flash-Lite)",
+      "Proportional GST bill splitting",
+      "Offline-first Hive local storage",
+      "Monthly BudgetAlertCard charts"
+    ],
+    "stack": ["Flutter", "Riverpod", "Hive", "FastAPI", "Render", "Vercel"],
+    "image": "/projects/dashboard_spendlens.png",
+    "repo": "https://github.com/ShifaShihab/SpendLens",
+    "live": "https://spendlens-kappa-one.vercel.app/"
+  },
+  {
+    "name": "TraceLock",
+    "year": "2026",
+    "tag": "Forensics · Desktop App",
+    "color": "#8cf27b",
+    "description": "Desktop evidence-integrity and chain-of-custody application using SHA-256 hash chaining to keep digital evidence tamper-proof with audit logs and PDF certificates.",
+    "features": [
+      "SHA-256 hash chaining",
+      "Tamper detection & audit ledger",
+      "Officer & admin role auth",
+      "Court-ready PDF certificate export"
+    ],
+    "stack": ["Python", "CustomTkinter", "hashlib", "ReportLab", "JSON"],
+    "image": "/projects/admindash_tracelock.png",
+    "repo": "https://github.com/ShifaShihab/TraceLock",
+    "live": "https://github.com/ShifaShihab/TraceLock/releases"
+  },
+  {
+    "name": "FindIt",
+    "year": "2025",
+    "tag": "Web App · Community",
+    "color": "#ffd22b",
+    "description": "Lost and found platform enabling campus communities to post, search, and recover misplaced belongings quickly.",
+    "features": [
+      "Community listing feed",
+      "Search & filter",
+      "Responsive UI"
+    ],
+    "stack": ["React", "Vite", "Supabase", "Vercel"],
+    "image": "/projects/finditss.png",
+    "repo": "https://github.com/ShifaShihab/FindIt",
+    "live": "https://find-it-five.vercel.app"
+  },
+  {
+    "name": "HungryHun",
+    "year": "2025",
+    "tag": "Web App · Next.js",
+    "color": "#f6f2eb",
+    "description": "Turn leftover pantry staples into practical recipes — built for students and late-night cooks.",
+    "features": [
+      "Ingredient-based matching",
+      "Fast Next.js rendering"
+    ],
+    "stack": ["Next.js", "Tailwind CSS", "Vercel"],
+    "image": "/projects/hungryhunss.png",
+    "repo": "https://github.com/ShifaShihab/Shn_next.js",
+    "live": "https://hungryhun.vercel.app"
+  },
+  {
+    "name": "EndoTrack",
+    "year": "2025",
+    "tag": "Web App · Health Data",
+    "color": "#b8f23b",
+    "description": "Symptom logging and trend visualization app for tracking endometriosis patterns over time.",
+    "features": [
+      "Symptom logging",
+      "Trend charts",
+      "Clean minimal UI"
+    ],
+    "stack": ["React", "Vercel"],
+    "image": "/projects/endotrackss.png",
+    "repo": "https://github.com/ShifaShihab/EndoTrack",
+    "live": "https://endo-track.vercel.app"
+  },
+  {
+    "name": "theTEAroom",
+    "year": "2025",
+    "tag": "Collab · Web App",
+    "color": "#ffd22b",
+    "description": "Anonymous gossip platform designed for college students — no judgement, no traces.",
+    "features": [
+      "Anonymous posting",
+      "Lightweight UI"
+    ],
+    "stack": ["React", "Vercel"],
+    "image": "/projects/tearoomss.jpg",
+    "repo": "https://github.com/ShifaShihab",
+    "live": "https://thetearoom-ochre.vercel.app"
+  }
+]

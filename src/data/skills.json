@@ -1,0 +1,63 @@
+[
+  {
+    "name": "LANGUAGES",
+    "tools": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "Dart",
+      "SQL",
+      "JavaScript",
+      "TypeScript"
+    ]
+  },
+  {
+    "name": "FRAMEWORKS & WEB",
+    "tools": [
+      "Flutter",
+      "Riverpod",
+      "React",
+      "Next.js",
+      "Vite",
+      "FastAPI",
+      "REST APIs",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Tkinter",
+      "CustomTkinter"
+    ]
+  },
+  {
+    "name": "TOOLS & PLATFORMS",
+    "tools": [
+      "Git",
+      "GitHub",
+      "Supabase",
+      "Firebase",
+      "Hive",
+      "Render",
+      "Vercel",
+      "ReportLab"
+    ]
+  },
+  {
+    "name": "CORE CS",
+    "tools": [
+      "DSA",
+      "OOP",
+      "DBMS",
+      "Computer Networks",
+      "SHA-256"
+    ]
+  },
+  {
+    "name": "DESIGN",
+    "tools": [
+      "Photoshop",
+      "Canva",
+      "Affinity"
+    ]
+  }
+]
