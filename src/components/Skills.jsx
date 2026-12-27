@@ -74,7 +74,7 @@ export default function Skills({ onSelectSkill, activeSkill }) {
   };
 
   return (
-    <section id="stack" className="stack-section">
+    <section id="stack" className={`stack-section ${showBar ? 'has-selection' : ''}`}>
       <div className="stack-header">
         <h2>STACK</h2>
         <p>Tap a skill to see where it shows up.</p>
@@ -98,11 +98,13 @@ export default function Skills({ onSelectSkill, activeSkill }) {
             <div className="stack-pills">
               {group.items.map((skill) => {
                 const isActive = current === skill;
+                const isPlain = getMatches(skill).length === 0;
                 return (
                   <button
                     key={skill}
                     type="button"
-                    className={`stack-pill ${isActive ? 'is-active' : ''}`}
+                    className={`stack-pill ${isActive ? 'is-active' : ''} ${isPlain ? 'is-plain' : ''}`}
+                    disabled={isPlain}
                     onClick={() => handleClick(skill)}
                   >
                     {skill}

@@ -31,11 +31,8 @@ export default function Contact() {
         <a href="https://www.instagram.com/sshifaah" target="_blank" rel="noreferrer">
   Instagram ↗
 </a>
-<a href="tel:+918281240137">
-  Contact No
-</a>
-
-      </div>
+<a href={`mailto:${me.email}`}>Email ↗</a>
+</div>
     </footer>
   )
 }
