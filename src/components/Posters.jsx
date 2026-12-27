@@ -60,13 +60,20 @@ export default function Posters() {
     targetRotRef.current = current + delta;
   };
 
-  const handleWheel = (e) => {
-    if (selected || showGrid) return;
-    if (Math.abs(e.deltaY) > 6 || Math.abs(e.deltaX) > 6) {
-      e.preventDefault();
-      targetRotRef.current += (e.deltaY + e.deltaX) * 0.0028;
-    }
-  };
+  // React's onWheel is passive, so attach the listener by hand to block page scroll
+  const sectionRef = useRef(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    const handleWheel = (e) => {
+      if (selected || showGrid) return;
+      if (Math.abs(e.deltaY) > 6 || Math.abs(e.deltaX) > 6) {
+        e.preventDefault();
+        targetRotRef.current += (e.deltaY + e.deltaX) * 0.0028;
+      }
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, [selected, showGrid]);
 
   const onPointerDown = (e) => {
     if (selected || showGrid) return;
@@ -96,7 +103,7 @@ export default function Posters() {
     <section
       id="posters"
       className="vortex-section"
-      onWheel={handleWheel}
+      ref={sectionRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{ '--vortex-accent': accent }}
